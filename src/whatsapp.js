@@ -32,6 +32,7 @@ function createClient() {
         '--disable-setuid-sandbox',
         '--disable-dev-shm-usage',
         '--disable-accelerated-2d-canvas',
+        '--disable-crashpad',
         '--no-first-run',
         '--no-zygote',
         '--single-process',      // critical for Railway/Docker
