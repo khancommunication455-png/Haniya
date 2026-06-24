@@ -5,8 +5,6 @@ FROM node:20-slim
 
 # Install Chromium dependencies for Puppeteer
 RUN apt-get update && apt-get install -y \
-    chromium \
-    chromium-sandbox \
     fonts-liberation \
     libatk-bridge2.0-0 \
     libatk1.0-0 \
@@ -32,9 +30,8 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-# Tell Puppeteer to use system Chromium instead of downloading its own
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
-ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+# Let Puppeteer download and manage its own Chromium binary
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=false
 
 # App setup
 WORKDIR /app

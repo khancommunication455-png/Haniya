@@ -26,7 +26,7 @@ function buildSystemContent() {
 function buildChatPayload(incomingText) {
   return {
     model: FREEGROQ_MODEL,
-    messages: [
+    messagepushs: [
       { role: 'system', content: buildSystemContent() },
       { role: 'user', content: incomingText },
     ],
