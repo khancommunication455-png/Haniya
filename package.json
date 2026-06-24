@@ -1,0 +1,22 @@
+{
+  "name": "birthday-whatsapp-bot",
+  "version": "2.0.0",
+  "description": "24/7 WhatsApp Birthday Bot with persistent session — deployable on Railway",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.23.0",
+    "qrcode": "^1.5.3",
+    "qrcode-terminal": "^0.12.0",
+    "node-schedule": "^2.1.1",
+    "express": "^4.18.2",
+    "puppeteer": "^21.6.1",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

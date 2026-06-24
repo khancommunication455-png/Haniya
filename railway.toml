@@ -1,0 +1,18 @@
+# railway.toml — Railway deployment config
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+restartPolicyType = "always"
+restartPolicyMaxRetries = 10
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+
+# Set these in Railway environment variables:
+# TARGET_PHONE    = 919876543210
+# BIRTHDAY_DATE   = 06-25
+# TZ              = Asia/Kolkata
+# ADMIN_PASSWORD  = your_secret_password
+# SESSION_DIR     = /app/session      ← mount a Railway Volume here!
