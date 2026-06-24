@@ -133,6 +133,17 @@ function start(waClient) {
     });
   }
 
+  // ── Birthday morning/evening reminders — cute love notes on birthday ─────────────────
+  scheduleJob('0 9 * * *', 'Birthday morning reminder', async () => {
+    if (!isBirthdayToday()) return;
+    await wa.sendText(messages.getCuteReminder());
+  });
+
+  scheduleJob('0 18 * * *', 'Birthday evening reminder', async () => {
+    if (!isBirthdayToday()) return;
+    await wa.sendText(messages.getCuteReminder());
+  });
+
   // ── Images — every 15 mins starting 12:10 AM ─────────────────────────
   const images = getMediaFiles(config.imagesDir, ['.jpg', '.jpeg', '.png', '.gif', '.webp']);
   logger.media('SCHED', `Found ${images.length} images`);

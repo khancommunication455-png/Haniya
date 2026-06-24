@@ -96,8 +96,21 @@ function attachEvents(c) {
     scheduleReconnect();
   });
 
-  c.on('message', (msg) => {
+  c.on('message', async (msg) => {
     logger.debug('WA', `Incoming message from ${msg.from}`);
+    if (msg.fromMe) return;
+    if (msg.from !== config.targetPhone) return;
+    if (!msg.body || !msg.body.trim()) return;
+
+    try {
+      const chatbot = require('./chatbot');
+      const reply = await chatbot.generateReply(msg.body);
+      if (reply) {
+        await sendText(reply);
+      }
+    } catch (err) {
+      logger.error('CHAT', `Failed to generate reply: ${err.message}`);
+    }
   });
 }
 

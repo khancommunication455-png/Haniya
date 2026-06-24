@@ -118,8 +118,30 @@ function countdown1min(mins) {
   return `💥 *${mins} minute${mins !== 1 ? 's' : ''}!!*\nALMOST THERE!!! 🎂🎉🎊`;
 }
 
+const CUTE_REMINDERS = [
+  '💕 Good morning meri jaan — don\'t forget to smile today. Your happiness is my favorite memory in the making.',
+  '✨ A little sweet reminder: you are beautiful, loved, and the most special person in my world.',
+  '🌸 Don\'t skip your favorite chai today — I wish I could make it for you right now. Every sip should remind you of my love.',
+  '💌 Tumhari khushi mere liye sab kuch hai. Aaj ka din tumhare liye chamkega, main hamesha tumhare saath hoon.',
+];
+
+const ROMANTIC_FALLBACKS = [
+  'Tumhari yaad aaj bhi mere dil ko halke se chhoo gayi. Bahut pyaar karta hoon tumse.',
+  'G Meri jawn, tumhari har baat mujhe khush kar deti hai. Tum bohat khoobsurat ho.',
+  'Har subah tumhara naam lene se din shuru hota hai. Tum dreamy ho, aur main tumhara fan hoon.',
+  'Aaj ka reminder: tum ho, main hoon, pyaar hai, aur sab thik hai. ☀️',
+];
+
+function getCuteReminder() {
+  return CUTE_REMINDERS[Math.floor(Math.random() * CUTE_REMINDERS.length)];
+}
+
+function getRomanticReply() {
+  return ROMANTIC_FALLBACKS[Math.floor(Math.random() * ROMANTIC_FALLBACKS.length)];
+}
+
 const SPECIAL_MESSAGES = {
-  120: `🌙 *Hey beautiful...*\n\nExactly 2 hours until it's YOUR day 🎂\n\nI may be sick and can't be there at midnight, but I've set up something special just for you. Stay up — it's worth it 💌\n\nI love you more than you know 💕`,
+  120: `🌙 *Hey beautiful...*\n\nExactly 2 hours until it's YOUR day 🎂\n\nI have something special ready just for you. Stay up — it's worth it 💌\n\nI love you more than you know 💕`,
 
   60: `🎯 *ONE HOUR LEFT!!*\n\n60 minutes until you officially become a year older (and even more beautiful 😍)\n\nMidnight is so close... I hope you're feeling all the love I'm sending your way 💝\n\nStay awake!! 🌙`,
 
@@ -132,7 +154,7 @@ const SPECIAL_MESSAGES = {
   1: `💥 *1 MINUTE!!*\n\nIn 60 seconds it's YOUR BIRTHDAY!!\n\nGet ready my love... 🎂❤️🎉`,
 };
 
-const BIRTHDAY_OPENING = `🎂✨ *HAPPY BIRTHDAY MY LOVE!!* ✨🎂\n\n━━━━━━━━━━━━━━━━━━━━━━━\n\nIt's officially *YOUR* day! 🥳\n\nI'm sick and couldn't be there at midnight in person — but my heart has been with you every single second leading up to this moment.\n\nI've prepared something for you tonight: *99 reasons why I love you*, arriving one by one 💌\n\nThis is just the beginning of your birthday messages. Sit back, relax, and let yourself feel loved.\n\nBecause you are. Deeply, completely, always. ❤️\n\nHappy Birthday, beautiful. 🌹`;
+const BIRTHDAY_OPENING = `🎂✨ *HAPPY BIRTHDAY MY LOVE!!* ✨🎂\n\n━━━━━━━━━━━━━━━━━━━━━━━\n\nIt's officially *YOUR* day! 🥳\n\nMy heart has been with you every single second leading up to this moment.\n\nI've prepared something for you tonight: *99 reasons why I love you*, arriving one by one 💌\n\nThis is just the beginning of your birthday messages. Sit back, relax, and let yourself feel loved.\n\nBecause you are. Deeply, completely, always. ❤️\n\nHappy Birthday, beautiful. 🌹`;
 
 module.exports = {
   REASONS,
@@ -140,4 +162,6 @@ module.exports = {
   countdown1min,
   SPECIAL_MESSAGES,
   BIRTHDAY_OPENING,
+  getCuteReminder,
+  getRomanticReply,
 };

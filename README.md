@@ -46,7 +46,7 @@ In Railway → Service → **Variables** tab, add:
 |----------|-------|---------|
 | `TARGET_PHONE` | Her number (country code + number) | `919876543210` |
 | `BIRTHDAY_DATE` | MM-DD format | `06-25` |
-| `TZ` | Her timezone | `Asia/Kolkata` |
+| `TZ` | Her timezone | `Asia/Karachi` |
 | `ADMIN_PASSWORD` | Dashboard password | `mySecret123` |
 | `SESSION_DIR` | Volume mount path | `/app/session` |
 

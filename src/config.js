@@ -22,7 +22,7 @@ module.exports = {
   birthdayDate: process.env.BIRTHDAY_DATE || '06-25',
 
   // Timezone
-  timezone: process.env.TZ || 'Asia/Kolkata',
+  timezone: process.env.TZ || 'Asia/Karachi',
 
   // HTTP server
   port: parseInt(process.env.PORT || '3000', 10),
